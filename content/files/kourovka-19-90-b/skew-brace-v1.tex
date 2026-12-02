@@ -1,0 +1,359 @@
+% Standalone source. Compile twice with pdfLaTeX for cross-references.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,textwidth=151mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,titlesec}
+\usepackage[unicode,hidelinks]{hyperref}
+\definecolor{inkblue}{HTML}{244D64}
+\hypersetup{colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+  pdftitle={A skew brace of multiplicative class two with nonsolvable additive group},
+  pdfsubject={Problems 19.90(b) and 14.43 of the Kourovka Notebook}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape A skew brace of multiplicative class two}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.55em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .6ex minus .3ex}{.9ex}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\M}{\mathrm M}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\UT}{UT}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\dl}{dl}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\begin{document}
+\thispagestyle{empty}
+\noindent\emph{\textquotedblleft Is there a skew brace with non-soluble additive group but nilpotent
+multiplicative group?\textquotedblright}\par
+\smallskip
+\noindent{\small A. Smoktunowicz and L. Vendramin, \emph{The Kourovka Notebook},
+Problem 19.90(b), 21st ed., p.~152 \cite{kn}.}
+\bigskip
+
+\noindent{\LARGE\bfseries A skew brace of multiplicative class two\\[2pt]
+with nonsolvable additive group\par}
+\smallskip
+\noindent{\small 24 November 2026}
+\medskip
+
+\noindent The answer is yes. We construct finite $2$-groups $G_n=A_nB_n$ in
+which the two factors have fixed classes one and two, while the derived
+length of $G_n$ grows without bound. Their union is the additive group
+of the required brace.
+
+\begin{theorem}\label{thm:finite}
+For every $n\ge2$ there is an exact factorization $G_n=A_nB_n$ of a finite
+$2$-group, with $A_n$ elementary abelian and $B_n$ nilpotent of class two.
+Moreover,
+\[
+ |G_n|=2^{5(2^n-1)},\qquad
+ \cl(G_n)=n,\qquad \dl(G_n)=1+\lfloor\log_2 n\rfloor.
+\]
+The groups and their two factors form increasing sequences under the same inclusions.
+\end{theorem}
+
+\begin{corollary}\label{cor:brace}
+There exists a countably infinite skew left brace whose multiplicative group
+has class two and whose additive group is locally finite and nonsolvable.
+Among positive integers, the possible multiplicative classes for an infinite
+skew left brace with nonsolvable additive group are precisely $c\ge2$.
+\end{corollary}
+
+For finite skew braces, nilpotent multiplication forces solvable addition
+by a theorem of Tsang and Qin
+\cite[Theorem 1.3(c)]{tq}. For abelian multiplication, It\^o's theorem
+forces metabelian addition at any cardinality, as recalled in
+Section~\ref{sec:brace}. For a two-sided skew brace with multiplicative class
+$c$, Nasybullov proved that the additive derived length is at most $2c$
+\cite{nas}. Trappeniers proved the stronger bound
+$\dl(D)\le\dl(C)+1$ for a two-sided skew brace with solvable multiplicative
+group $C$ and additive group $D$ \cite[Theorem 4.11]{trtwo}.
+Our finite braces exceed the two-sided bound of three from $n=8$ onward.
+
+Applying Didry's group functor \cite{did} to Petravchuk's decomposition
+\cite{pet} gives the two factors. A perfect subalgebra of their Lie algebra
+sum supplies nontrivial group commutators at every derived depth. To our
+knowledge this application gives the first affirmative answer to
+Problem 19.90(b).
+
+\section{Petravchuk's decomposition}\label{sec:lie}
+Write $e_{ij}$ for the matrix units in $\M_3(\F)$. We use the following
+realization of Petravchuk's five-dimensional Lie algebra
+\cite[\S4]{pet}, also described in \cite[\S2]{zus}. Put
+\[
+ E=e_{12}+e_{23},\quad F=e_{21}+e_{32},\quad H=e_{11}+e_{33},
+ \quad P=e_{13},\quad Q=e_{31}.
+\]
+These matrices are linearly independent. Their span $L$ is closed under
+$[x,y]=xy-yx$. The nonzero brackets of distinct basis elements, up to
+symmetry in characteristic two, are
+\begin{align*}
+ [E,F]&=H,& [H,E]&=E,& [H,F]&=F,\\
+ [P,Q]&=H,& [P,F]&=E,& [Q,E]&=F.
+\end{align*}
+In particular $S=\gen{E,F,H}_{\F}$ is perfect. Consider the subspaces
+\[
+ U=\gen{H+E+P,\ H+F+Q}_{\F},\qquad V=\gen{P,H,Q}_{\F}.
+\]
+The bracket of the two generators of $U$ is $2(E+F+H)=0$. In $V$ the
+only nonzero basis bracket is $[P,Q]=H$, and $H$ is central. Comparing
+the $E$ and $F$ coordinates gives $U\cap V=0$. Thus $L=U\oplus V$
+as a vector space, $U$ is abelian, and $V$ has class two.
+
+\section{The square-zero variables}\label{sec:finite}
+For $n\ge1$ let
+\[
+ R_n=\F[t_1,\ldots,t_n]/(t_1^2,\ldots,t_n^2),
+ \qquad t_I=\prod_{i\in I}t_i\quad (I\subseteq\{1,\ldots,n\}).
+\]
+The monomials $t_I$ form a basis of $R_n$, including $t_\varnothing=1$.
+For a matrix Lie subalgebra $X\subseteq L$, write
+\[
+ e_I(x)=1+xt_I,\qquad
+ T_n(X)=\gen{e_I(x)\mid x\in X,\ I\ne\varnothing}\ \le\ \GL_3(R_n).
+\]
+Here $1$ denotes the identity matrix. For nonempty supports, multiplication
+on the same support adds coefficients. More generally, with group commutator
+$[g,h]=ghg^{-1}h^{-1}$, direct multiplication gives
+\begin{equation}\label{eq:pure}
+ e_I(x)e_I(y)=e_I(x+y),\qquad
+ [e_I(x),e_J(y)]=1+[x,y]t_I t_J .
+\end{equation}
+Indeed $t_I^2=t_J^2=0$, so every term with a repeated support vanishes.
+For disjoint $I,J$ the surviving monomial is $t_{I\cup J}$. When
+$I\cap J\ne\varnothing$ the generators commute.
+
+\begin{lemma}[Support coordinates]\label{lem:coordinates}
+Fix an order on the nonempty subsets that lists smaller cardinalities first.
+Each element of $T_n(X)$ has a unique expression
+\[
+                 \prod_{I}^{\longrightarrow} e_I(x_I),\qquad x_I\in X,
+\]
+in that order. In particular $|T_n(X)|=2^{(2^n-1)\dim X}$.
+\end{lemma}
+\begin{proof}
+Let $F_d$ be the subgroup generated by the $e_I(x)$ with $|I|\ge d$.
+By \eqref{eq:pure}, conjugating such a generator by any generator changes it
+by an element of $F_{d+1}$. Consequently each $F_d$ is normal in $T_n(X)$.
+Modulo $F_{d+1}$ the factors of degree $d$ commute, and those with the same
+support combine into one. Starting with $d=1$ and repeating in the
+remainder therefore gives the displayed expression, since $F_{n+1}=1$.
+
+For uniqueness, suppose two expressions first differ at degree $d$.
+Cancel their common factors of smaller degree and reduce modulo
+$(t_1,\ldots,t_n)^{d+1}$. Each remaining product becomes
+$1+\sum_{|I|=d}x_It_I$. Linear independence of the degree-$d$ monomials
+forces the coefficients to agree, a contradiction. Counting the choices
+of $x_I$ proves the order formula.
+\end{proof}
+
+Equations~\eqref{eq:pure} are Didry's defining relations for the pure
+generators of $G_n(X)$ \cite[Theorems A and B]{did}. They give a surjection
+from her group onto $T_n(X)$. Her ordered normal form and
+Lemma~\ref{lem:coordinates} give equal orders on both sides, so this is a
+matrix realization of her functor in the present case. Bertram gives the
+same commutator formula for higher tangent groups \cite[\S24.1]{ber}.
+
+Set $G_n=T_n(L)$, $A_n=T_n(U)$ and $B_n=T_n(V)$. An element of
+$A_n\cap B_n$ has support coordinates lying in both $U$ and $V$, by
+uniqueness in $T_n(L)$. All its coordinates vanish. Since
+$\dim U+\dim V=\dim L$, Lemma~\ref{lem:coordinates} also gives
+$|A_n||B_n|=|G_n|$. It follows that multiplication
+$A_n\times B_n\to G_n$ is bijective. This is exact factorization.
+
+Equation~\eqref{eq:pure} makes $A_n$ elementary abelian. The generator
+commutators in $B_n$ are central because their coefficients lie in
+$[V,V]=\F H\subseteq Z(V)$. For $n\ge2$,
+$[e_{\{1\}}(P),e_{\{2\}}(Q)]=e_{\{1,2\}}(H)\ne1$. Thus $B_n$
+has class exactly two.
+
+\begin{lemma}[Derived series]\label{lem:derived}
+For a Lie algebra or a group, let the superscript $(j)$ denote the
+$j$th derived term, starting with the whole object at $j=0$. Then
+\[
+ T_n(X)^{(j)}
+  =\gen{e_I(x)\mid x\in X^{(j)},\ |I|\ge2^j}.
+\]
+\end{lemma}
+\begin{proof}
+Call the right-hand side $D_j$. We have $D_0=T_n(X)$. By
+\eqref{eq:pure}, $D_{j+1}$ is normal in $D_j$ since $X^{(j+1)}$ is an
+ideal of $X^{(j)}$. The same identity puts every generator commutator of
+$D_j$ in $D_{j+1}$, giving $D_j'\subseteq D_{j+1}$.
+
+Conversely, partition any $I$ with $|I|\ge2^{j+1}$ into disjoint $J,K$
+of size at least $2^j$ each. Write $x\in X^{(j+1)}$ as a sum
+$\sum_r[y_r,z_r]$ with $y_r,z_r\in X^{(j)}$. Then
+\[
+            e_I(x)=\prod_r [e_J(y_r),e_K(z_r)]\in D_j',
+\]
+using both identities in \eqref{eq:pure}. Thus $D_j'=D_{j+1}$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:finite}]
+Since $S=[S,S]\ne0$, every $L^{(j)}$ contains $S$. The lemma shows that
+$G_n^{(j)}\ne1$ precisely when $2^j\le n$, giving the asserted derived
+length. For nilpotency class, \eqref{eq:pure} and the filtration in
+Lemma~\ref{lem:coordinates} give $[F_d,G_n]\subseteq F_{d+1}$ for $X=L$.
+Thus $\cl(G_n)\le n$. Starting with $e_{\{1\}}(E)$ and commuting
+successively with $e_{\{i\}}(H)$ for $2\le i\le n$ gives
+$e_{\{1,\ldots,n\}}(E)\ne1$, by $[E,H]=E$. This proves equality.
+The inclusions $R_n\hookrightarrow R_{n+1}$ preserve all generators and
+both factors.
+\end{proof}
+
+\section{The infinite brace}\label{sec:brace}
+A skew left brace is a set with two group operations $+$ and $\circ$ such
+that $x\circ(y+z)=(x\circ y)-x+(x\circ z)$. To build it from an exact
+factorization $D=AB$, write the prospective additive law by juxtaposition.
+Every $x\in D$ has a unique expression $x=ab^{-1}$. Transport the direct
+product law on $A\times B$ along $(a,b)\mapsto ab^{-1}$. Its formula is
+\begin{equation}\label{eq:brace}
+ x\circ y=a y b^{-1},\qquad x^{-1}(x\circ y)=b y b^{-1}.
+\end{equation}
+For fixed $x$, the second expression is an automorphism in $y$. Hence
+$x\circ(yz)=(x\circ y)x^{-1}(x\circ z)$, the left brace identity.
+This is the exact-factorization construction of Smoktunowicz and
+Vendramin \cite[Theorem 3.3]{sv}.
+
+Take $G=\bigcup_{n\ge2}G_n$, $A=\bigcup_{n\ge2}A_n$ and
+$B=\bigcup_{n\ge2}B_n$. Every element of $G$ factors at some finite
+stage, and any two decompositions can be compared at a common stage.
+Thus $G=AB$ is exact. Equation~\eqref{eq:brace} gives a brace with
+multiplicative group $A\times B$, of class two. A solvable additive
+group of length $d$ would force every $G_n$ to have derived length at most
+$d$. Theorem~\ref{thm:finite} rules this out. The brace is countable and
+locally finite, since every finite subset lies in a finite stage.
+Setting $t_i=0$ for $i>n$ preserves both factors and retracts the brace
+onto $G_n$, so it is also residually finite.
+
+One can equally take the Cartesian product of the finite braces. Class
+two is preserved coordinatewise, and the additive group maps onto each
+$G_n$. The restricted direct product gives a countable example by the
+same argument.
+
+\paragraph{The converse reduction.}
+Trappeniers records the equivalence between Problem 19.90(b) and the
+existence of a nonsolvable exact product of two nilpotent groups
+\cite[p.~27]{trm}. For clarity, write $C,D$ for the multiplicative and
+additive groups of any skew left brace. The identity on their common
+underlying set gives a bijective cocycle $\pi:C\to D$ for the brace action
+$\lambda:C\to\operatorname{Aut}(D)$. Thus
+$\pi(uv)=\pi(u)\lambda_u(\pi(v))$. In $D\rtimes_\lambda C$, the graph
+$\{(\pi(u),u)\mid u\in C\}$ and $1\times C$ give an exact factorization
+by two copies of $C$. Indeed, $(d,v)=(\pi(u),u)(1,u^{-1}v)$ with
+$u=\pi^{-1}(d)$. For nilpotent $C$ the semidirect product is solvable
+exactly when $D$ is. For abelian $C$, It\^o's theorem on products of two
+abelian groups makes the whole semidirect product, and hence $D$,
+metabelian \cite{bg}.
+
+This excludes multiplicative class one in Corollary~\ref{cor:brace}. To
+realize any $c>2$, take the direct product of our brace with the brace
+on $\UT_{c+1}(\F)$ in which both operations are the usual group law.
+The new multiplicative group has class $c$, and its additive group
+contains $G$. This completes the proof of the corollary.
+
+\section{Factor classes and earlier examples}
+Kazarin's Problem 14.43 asks for a bound on the derived length of a
+finite product of nilpotent groups in terms of the two factor classes
+\cite[p.~79]{kn}. Theorem~\ref{thm:finite} gives a negative answer,
+already for exact products with classes $(1,2)$. More precisely we obtain
+the following classification.
+
+\begin{corollary}
+Fix positive integers $a,b$. For finite exact products $D=AB$ with factor
+classes exactly $a,b$, the derived lengths of $D$ are uniformly bounded
+if and only if $a=b=1$. An infinite nonsolvable exact product with those
+classes exists if and only if $\max(a,b)\ge2$.
+\end{corollary}
+\begin{proof}
+For $a=b=1$, It\^o gives $\dl(D)\le2$ at every cardinality. If $b\ge2$,
+put $W_k=\UT_{k+1}(\F)$. The exact product
+\[
+ G_n\times W_a\times W_b
+   =(A_n\times W_a\times1)(B_n\times1\times W_b)
+\]
+has factor classes $a,b$ and maps onto $G_n$. Its derived length is
+therefore unbounded as $n$ varies. Using $G,A,B$ in place of the
+finite stages gives the infinite assertion. If $a\ge2$ and $b=1$,
+reverse the factors, using $AB=(AB)^{-1}=BA$.
+\end{proof}
+
+\paragraph{The closest precedents.}
+Cossey and Stonehewer obtained derived length four at factor classes
+$(1,2)$ \cite{cs,mcc}. Cossey and Wang's upper bound of four for an
+abelian factor and a metabelian nilpotent factor requires \emph{coprime
+factor orders} \cite[Theorem 1]{cw}. This hypothesis is absent from the
+formulation in \cite[Proposition 6.2]{bur}. Both factors here are
+nontrivial $2$-groups.
+
+Noce, Tracey and Traustason use the same three-dimensional simple Lie
+algebra $S$ and the same disjoint-support commutators \cite[\S2]{ntt}.
+Their Proposition~2.4 gives a unique four-factor expression. Grouping
+the first two and last two factors produces an elementary abelian group
+and a metabelian group, respectively. Their Lemma~2.3 shows why the
+second factor has no finite nilpotency class. Repeatedly commuting a
+$w$-generator with $v$-generators on disjoint supports gives nontrivial
+$w$-generators. Petravchuk's five-dimensional algebra supplies the
+complementary subalgebra $V$ for which all triple commutators vanish.
+
+\paragraph{Bounded exponents.}
+The multiplicative group has exponent dividing four, since it is generated
+by involutions and its commutator subgroup is central of exponent at most
+two. The additive group has exponent dividing eight. Indeed, for
+$g\in G_n$, every entry of $Z=g-1$ lies in $(t_1,\ldots,t_n)$, whose
+elements square to zero. The three nonleading coefficients of the
+characteristic polynomial of $Z$ lie in this ideal as well. Squaring the
+Cayley--Hamilton identity yields $Z^6=0$, whence $g^8=1$. These bounds pass
+to the union. For an earlier bounded-exponent matrix construction, see
+Razmyslov \cite[\S1]{raz}.
+
+\paragraph{A Hopf algebra interpretation.}
+The algebras $L,U,V$ are closed under matrix squaring. Indeed $E^2=P$, $F^2=Q$,
+$H^2=H$, $P^2=Q^2=0$, and the displayed generators of $U$ are idempotent.
+Writing $u(X)$ for the restricted enveloping algebra of $X$, multiplication
+induces a linear isomorphism $u(U)\otimes u(V)\to u(L)$. The restricted
+PBW theorem gives this by ordering a basis of $U$ before a basis of $V$
+\cite[Lemma 2.9]{an}. Here $R_n$ is itself the group algebra of
+$(C_2)^n$ over $\F$, by $t_i\mapsto g_i-1$ for standard generators $g_i$.
+
+\paragraph{Scope.}
+The November 2026 \emph{Kourovka Notebook} lists both 19.90(b) and
+14.43 without a solution \cite{kn}. The construction leaves undecided
+whether an analogous finite family exists at an odd prime and whether an
+infinite example can have finitely generated multiplication.
+
+\clearpage
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{an} N. Andruskiewitsch and S. Natale, On the finite generation of the cohomology of abelian extensions of Hopf algebras, \emph{Doc. Math.} 31 (2026), 401--433. \href{https://ems.press/journals/dm/articles/14299080}{Publisher's text}.
+\bibitem{bg} V. Bardakov and V. Gubarev, Rota--Baxter groups, skew left braces, and the Yang--Baxter equation, \emph{J. Algebra} 596 (2022), 328--351. \href{https://doi.org/10.1016/j.jalgebra.2021.12.036}{doi:10.1016/j.jalgebra.2021.12.036}.
+\bibitem{ber} W. Bertram, \emph{Differential Geometry, Lie Groups and Symmetric Spaces over General Base Fields and Rings}, Mem. Amer. Math. Soc. 192 (2008), no.~900, \S24. \href{https://doi.org/10.1090/memo/0900}{doi:10.1090/memo/0900}.
+\bibitem{bur} D. Burde, \emph{Derived length and nildecomposable Lie algebras}, \S6. \href{https://arxiv.org/abs/1212.3113}{arXiv:1212.3113}.
+\bibitem{cs} J. Cossey and S. Stonehewer, On the derived length of finite dinilpotent groups, \emph{Bull. London Math. Soc.} 30 (1998), 247--250.
+\bibitem{cw} J. Cossey and Y. Wang, Finite dinilpotent groups of small derived length, \emph{J. Austral. Math. Soc. Ser. A} 67 (1999), 318--328. \href{https://doi.org/10.1017/S1446788700002044}{doi:10.1017/S1446788700002044}.
+\bibitem{did} M. Didry, Construction of groups associated to Lie- and to Leibniz-algebras, \emph{J. Lie Theory} 17 (2007), 399--426, Theorems A and B. \href{https://doi.org/10.5802/jolt.453}{doi:10.5802/jolt.453}.
+\bibitem{kn} E. I. Khukhro and V. D. Mazurov (eds.), \emph{The Kourovka Notebook}, 21st ed., 2026, Problems 14.43 and 19.90. \href{https://arxiv.org/pdf/1401.0300v50}{arXiv:1401.0300v50}.
+\bibitem{mcc} B. McCann, On finite $p$-groups that are the product of a subgroup of class two and an abelian subgroup of order $p^3$, \emph{Rend. Sem. Mat. Univ. Padova} 136 (2016), 1--10.
+\bibitem{nas} T. Nasybullov, Connections between properties of the additive and the multiplicative groups of a two-sided skew brace, \emph{J. Algebra} 540 (2019), 156--167. \href{https://arxiv.org/abs/1809.09418}{arXiv:1809.09418}.
+\bibitem{ntt} M. Noce, G. Tracey and G. Traustason, A left 3-Engel element whose normal closure is not nilpotent, \emph{J. Pure Appl. Algebra} 224 (2020), 1092--1101. \href{https://doi.org/10.1016/j.jpaa.2019.07.004}{doi:10.1016/j.jpaa.2019.07.004}.
+\bibitem{pet} A. P. Petravchuk, Lie algebras decomposable into a sum of an abelian subalgebra and a nilpotent subalgebra, \emph{Ukrainian Math. J.} 40 (1988), 331--334.
+\bibitem{raz} Yu. P. Razmyslov, On a problem of Hall and Higman, \emph{Math. USSR-Izv.} 13 (1979), 133--146.
+\bibitem{sv} A. Smoktunowicz and L. Vendramin, On skew braces, \emph{J. Comb. Algebra} 2 (2018), 47--86, Theorem 3.3.
+\bibitem{trtwo} S. Trappeniers, On two-sided skew braces, \emph{J. Algebra} 631 (2023), 267--286.
+\bibitem{trm} S. Trappeniers, \emph{Skew braces and the Yang--Baxter equation: an exposition on structure theorems}, MSc thesis, Vrije Universiteit Brussel, 2021, p.~27. \href{https://cris.vub.be/ws/portalfiles/portal/109814479/Masterthesis_Senne_Trappeniers.pdf}{Thesis}.
+\bibitem{tq} C. Tsang and C. Qin, On the solvability of regular subgroups in the holomorph of a finite solvable group, \emph{Int. J. Algebra Comput.} 30 (2020), 253--265, Theorem 1.3(c).
+\bibitem{zus} P. Zusmanovich, \emph{Lie algebras and around: selected questions}, \S2. \href{https://web.osu.cz/~Zusmanovich/papers/dzhu-fest.pdf}{Author's text}.
+\end{thebibliography}
+\endgroup
+\end{document}
